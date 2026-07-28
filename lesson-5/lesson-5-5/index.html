@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Мій TODO-список</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>📝 Мої задачі</h1>
+
+      <form id="addForm" class="add-form">
+        <input
+          id="input"
+          type="text"
+          placeholder="Що треба зробити?"
+          autocomplete="off"
+          required
+        />
+        <select id="priority" name="priority">
+          <option value="low">Низький пріоритет</option>
+          <option value="medium" selected>Середній пріоритет</option>
+          <option value="high">Високий пріоритет</option>
+        </select>
+        <button type="submit">Додати</button>
+      </form>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Усі</button>
+        <button class="filter-btn" data-filter="active">Активні</button>
+        <button class="filter-btn" data-filter="done">Виконані</button>
+        <button class="filter-btn" data-filter="priority">
+          Приорітетність
+        </button>
+      </div>
+
+      <div class="sort">
+        <label>
+          <input type="checkbox" id="sortToggle" />
+          Спочатку нові
+        </label>
+      </div>
+
+      <ul id="list" class="list"></ul>
+
+      <div class="stats" id="stats">
+        Усього: <span id="totalCount">0</span> · Активних:
+        <span id="activeCount">0</span> · Виконаних:
+        <span id="doneCount">0</span>
+      </div>
+
+      <button id="clearDone" class="clear-btn">Очистити виконані</button>
+    </main>
+  </body>
+</html>
